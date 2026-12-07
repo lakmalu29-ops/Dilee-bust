@@ -5,19 +5,30 @@ plugins {
 }
 
 android {
-    namespace = "com.gamebooster.app"
+    namespace = "com.dilee.gamebooster"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.gamebooster.app"
-        minSdk = 26
+        applicationId = "com.dilee.gamebooster"
+        minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0-perf"
+        val runNum = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 4
+        versionCode = runNum + 3
+        versionName = "4.$runNum"
+    }
+
+    signingConfigs {
+        create("releaseSign") {
+            storeFile = file("dilee_booster.keystore")
+            storePassword = "dileeboost123"
+            keyAlias = "dileebooster"
+            keyPassword = "dileeboost123"
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("releaseSign")
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
